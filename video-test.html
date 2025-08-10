@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Background Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #333;
+            color: white;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .video-item {
+            background: #444;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .video-item h3 {
+            margin: 0 0 10px 0;
+            color: #fff;
+        }
+        
+        .video-item video {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            background: #222;
+        }
+        
+        .status {
+            margin-top: 10px;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+        
+        .status.loading {
+            background: #ffc107;
+            color: #000;
+        }
+        
+        .status.success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status.error {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .controls {
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .controls button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .controls button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🎬 Weather Video Background Test</h1>
+        <p>This page tests all your weather video files to ensure they load correctly.</p>
+        
+        <div class="controls">
+            <button onclick="testAllVideos()">🔄 Test All Videos</button>
+            <button onclick="playAllVideos()">▶️ Play All</button>
+            <button onclick="pauseAllVideos()">⏸️ Pause All</button>
+        </div>
+        
+        <div class="video-grid" id="videoGrid">
+            <!-- Videos will be loaded here -->
+        </div>
+    </div>
+
+    <script>
+        const videoFiles = [
+            { name: 'Sunny', file: 'sunny.mp4', emoji: '☀️' },
+            { name: 'Cloudy', file: 'cloudy.mp4', emoji: '⛅' },
+            { name: 'Rain', file: 'rain.mp4', emoji: '🌧️' },
+            { name: 'Drizzle', file: 'drizzle.mp4', emoji: '🌦️' },
+            { name: 'Thunderstorm', file: 'thunderstorm.mp4', emoji: '⛈️' },
+            { name: 'Snow', file: 'snow.mp4', emoji: '❄️' },
+            { name: 'Mist', file: 'mist.mp4', emoji: '🌫️' },
+            { name: 'Fog', file: 'fog.mp4', emoji: '🌁' }
+        ];
+
+        function createVideoItem(videoInfo) {
+            const videoItem = document.createElement('div');
+            videoItem.className = 'video-item';
+            videoItem.innerHTML = `
+                <h3>${videoInfo.emoji} ${videoInfo.name}</h3>
+                <video id="video-${videoInfo.file}" muted loop controls>
+                    <source src="./videos/${videoInfo.file}" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="status loading" id="status-${videoInfo.file}">Loading...</div>
+            `;
+            return videoItem;
+        }
+
+        function testVideo(videoInfo) {
+            const video = document.getElementById(`video-${videoInfo.file}`);
+            const status = document.getElementById(`status-${videoInfo.file}`);
+            
+            video.onloadeddata = () => {
+                status.textContent = `✅ Loaded (${video.videoWidth}x${video.videoHeight})`;
+                status.className = 'status success';
+            };
+            
+            video.onerror = () => {
+                status.textContent = '❌ Failed to load';
+                status.className = 'status error';
+            };
+            
+            video.onloadstart = () => {
+                status.textContent = '🔄 Loading...';
+                status.className = 'status loading';
+            };
+            
+            // Force reload
+            video.load();
+        }
+
+        function testAllVideos() {
+            videoFiles.forEach(testVideo);
+        }
+
+        function playAllVideos() {
+            videoFiles.forEach(videoInfo => {
+                const video = document.getElementById(`video-${videoInfo.file}`);
+                video.play().catch(e => console.log(`Could not play ${videoInfo.file}:`, e));
+            });
+        }
+
+        function pauseAllVideos() {
+            videoFiles.forEach(videoInfo => {
+                const video = document.getElementById(`video-${videoInfo.file}`);
+                video.pause();
+            });
+        }
+
+        // Initialize the test page
+        function init() {
+            const videoGrid = document.getElementById('videoGrid');
+            
+            videoFiles.forEach(videoInfo => {
+                const videoItem = createVideoItem(videoInfo);
+                videoGrid.appendChild(videoItem);
+            });
+            
+            // Auto-test all videos on load
+            setTimeout(testAllVideos, 1000);
+        }
+
+        // Start when page loads
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

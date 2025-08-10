@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Dynamic Video Background -->
+    <div class="video-background">
+        <video id="weatherVideo" autoplay muted loop>
+            <source src="" type="video/mp4">
+        </video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>🌤️ Weather App</h1>
+            <p>Get current weather for your location</p>
+        </header>
+
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="cityInput" placeholder="Enter city name or use current location" autocomplete="off">
+                <button id="searchBtn">🔍</button>
+                <div id="suggestions" class="suggestions-dropdown hidden"></div>
+            </div>
+            <button id="locationBtn" class="location-btn">📍 Use Current Location</button>
+        </div>
+
+        <div id="loadingSpinner" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Getting weather data...</p>
+        </div>
+
+        <div id="errorMessage" class="error hidden">
+            <p>❌ Unable to fetch weather data. Please try again.</p>
+        </div>
+
+        <div id="weatherContainer" class="weather-container hidden">
+            <!-- Main Weather Card -->
+            <div class="main-weather-card">
+                <div class="weather-header">
+                    <h2 id="cityName">City Name</h2>
+                    <p id="currentDate">Date</p>
+                </div>
+                <div class="weather-main">
+                    <div class="temperature-section">
+                        <span id="weatherIcon" class="weather-icon">☀️</span>
+                        <div class="temperature">
+                            <span id="temperature">25°</span>
+                            <span class="unit">C</span>
+                        </div>
+                    </div>
+                    <div class="weather-description">
+                        <p id="weatherDescription">Clear Sky</p>
+                        <p id="feelsLike">Feels like 28°C</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weather Details Cards -->
+            <div class="weather-details">
+                <div class="detail-card">
+                    <div class="detail-icon">💨</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Wind Speed</p>
+                        <p id="windSpeed" class="detail-value">10 km/h</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">💧</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Humidity</p>
+                        <p id="humidity" class="detail-value">65%</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">👁️</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Visibility</p>
+                        <p id="visibility" class="detail-value">10 km</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">🌡️</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Pressure</p>
+                        <p id="pressure" class="detail-value">1013 hPa</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">🌅</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Sunrise</p>
+                        <p id="sunrise" class="detail-value">06:30 AM</p>
+                    </div>
+                </div>
+
+                <div class="detail-card">
+                    <div class="detail-icon">🌇</div>
+                    <div class="detail-info">
+                        <p class="detail-label">Sunset</p>
+                        <p id="sunset" class="detail-value">07:45 PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Button -->
+    <div id="chatButton" class="chat-button">
+        <span class="chat-icon">💬</span>
+    </div>
+
+    <!-- Chatbot Modal -->
+    <div id="chatModal" class="chat-modal hidden">
+        <div class="chat-container">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="bot-avatar">🤖</div>
+                    <div class="bot-info">
+                        <h3>Weather Assistant</h3>
+                        <p class="bot-status">Online</p>
+                    </div>
+                </div>
+                <button id="closeChatBtn" class="close-chat-btn">✕</button>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-avatar">🤖</div>
+                    <div class="message-content">
+                        <p>Hi! I'm your Weather Assistant. Ask me anything about weather, forecasts, or climate! 🌤️</p>
+                        <span class="message-time">Just now</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Scroll to Bottom Button -->
+            <button id="scrollToBottomBtn" class="scroll-to-bottom">
+                ↓
+            </button>
+
+            <div class="chat-input-container">
+                <div class="chat-input-box">
+                    <input type="text" id="chatInput" placeholder="Ask me about weather..." autocomplete="off">
+                    <button id="sendMessageBtn" class="send-btn">
+                        <span class="send-icon">📤</span>
+                    </button>
+                </div>
+                <div class="quick-suggestions">
+                    <button class="suggestion-btn" data-message="What's the weather like today?">Today's weather</button>
+                    <button class="suggestion-btn" data-message="Will it rain tomorrow?">Rain forecast</button>
+                    <button class="suggestion-btn" data-message="What should I wear?">Clothing advice</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
